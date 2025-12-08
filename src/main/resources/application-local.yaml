@@ -1,0 +1,23 @@
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: ecco-member-route
+          uri: http://localhost:8081
+          predicates: #어떤 요청을 해당 라우트로 보낼 것인가
+            - Path=/api/v1/members/**
+          filters: #요청에 어떤 사전/사후 작업을 할 것인가
+            - name: AddRequestHeader
+              args:
+                name: X-Request-Source
+                value: ecco-gateway-service
+            - AddResponseHeader=X-Response-Source,ecco-gateway-service
+        - id: ecco-product-route
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/v1/products/**
+
+        - id: ecco-order-route
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api/v1/orders/**
